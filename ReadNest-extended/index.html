@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReadNest - Quản lý tủ sách</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <h1>📚 ReadNest</h1>
+      <p>Quản lý tủ sách cá nhân của bạn</p>
+      <button id="dark-toggle" class="dark-toggle" title="Bật/tắt chế độ tối">
+        🌙
+      </button>
+    </header>
+
+    <main class="container">
+      <section class="stats" id="stats"></section>
+
+      <div class="toolbar">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Tìm theo tên sách hoặc tác giả... (nhấn / để tìm nhanh)"
+        />
+        <button id="undo-btn" class="btn-undo hidden">↩ Hoàn tác</button>
+      </div>
+
+      <div id="status-message" class="status-message"></div>
+
+      <section id="book-grid" class="book-grid"></section>
+
+      <div class="pagination" id="pagination"></div>
+
+      <button id="open-form-btn" class="btn-primary">➕ Thêm sách</button>
+    </main>
+
+    <dialog id="detail-dialog" class="dialog">
+      <div id="detail-content"></div>
+      <button id="close-detail-btn" class="btn-secondary">Đóng</button>
+    </dialog>
+
+    <dialog id="form-dialog" class="dialog">
+      <form id="book-form" novalidate>
+        <h2 id="form-title">Thêm sách</h2>
+        <input type="hidden" id="book-id" />
+
+        <div class="form-group">
+          <label for="title">Tên sách</label>
+          <input type="text" id="title" name="title" />
+          <small class="error" data-error="title"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="author">Tác giả</label>
+          <input type="text" id="author" name="author" />
+          <small class="error" data-error="author"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="genre">Thể loại</label>
+          <input type="text" id="genre" name="genre" />
+          <small class="error" data-error="genre"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="year">Năm xuất bản</label>
+          <input type="number" id="year" name="year" />
+          <small class="error" data-error="year"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="pages">Tổng số trang</label>
+          <input type="number" id="pages" name="pages" min="1" />
+          <small class="error" data-error="pages"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="rating">Đánh giá (1–5 sao)</label>
+          <select id="rating" name="rating">
+            <option value="1">1 ★</option>
+            <option value="2">2 ★★</option>
+            <option value="3">3 ★★★</option>
+            <option value="4">4 ★★★★</option>
+            <option value="5">5 ★★★★★</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Trạng thái</label>
+          <select id="status" name="status">
+            <option value="want">Muốn đọc</option>
+            <option value="reading">Đang đọc</option>
+            <option value="read">Đã đọc</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Lưu</button>
+          <button type="button" id="cancel-form-btn" class="btn-secondary">
+            Hủy
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden">
+      <span id="toast-text"></span>
+      <button id="toast-undo">Hoàn tác</button>
+    </div>
+  </body>
+</html>

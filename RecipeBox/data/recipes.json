@@ -1,0 +1,143 @@
+[
+  {
+    "id": 1,
+    "name": "Phở bò",
+    "category": "Món chính",
+    "cuisine": "Việt Nam",
+    "time": 90,
+    "difficulty": "Vừa",
+    "servings": 4,
+    "favorite": true,
+    "ingredients": [
+      "Bánh phở",
+      "Thịt bò",
+      "Xương bò",
+      "Hành tây",
+      "Gừng",
+      "Quế",
+      "Hồi",
+      "Nước mắm"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Cơm rang dưa bò",
+    "category": "Món chính",
+    "cuisine": "Việt Nam",
+    "time": 25,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": ["Cơm nguội", "Thịt bò", "Dưa cải", "Trứng", "Hành lá"]
+  },
+  {
+    "id": 3,
+    "name": "Bún chả Hà Nội",
+    "category": "Món chính",
+    "cuisine": "Việt Nam",
+    "time": 60,
+    "difficulty": "Vừa",
+    "servings": 4,
+    "favorite": true,
+    "ingredients": [
+      "Bún",
+      "Thịt heo",
+      "Nước mắm",
+      "Đường",
+      "Tỏi",
+      "Chanh",
+      "Rau sống"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Gỏi cuốn tôm thịt",
+    "category": "Món phụ",
+    "cuisine": "Việt Nam",
+    "time": 20,
+    "difficulty": "Dễ",
+    "servings": 3,
+    "favorite": false,
+    "ingredients": [
+      "Bánh tráng",
+      "Tôm",
+      "Thịt heo",
+      "Rau sống",
+      "Bún",
+      "Tương đen"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Sushi cá hồi",
+    "category": "Món chính",
+    "cuisine": "Châu Á",
+    "time": 45,
+    "difficulty": "Khó",
+    "servings": 2,
+    "favorite": true,
+    "ingredients": ["Gạo Nhật", "Cá hồi", "Giấm gạo", "Rong biển", "Wasabi"]
+  },
+  {
+    "id": 6,
+    "name": "Mì Ý sốt bò bằm",
+    "category": "Món chính",
+    "cuisine": "Châu Âu",
+    "time": 35,
+    "difficulty": "Dễ",
+    "servings": 3,
+    "favorite": false,
+    "ingredients": [
+      "Mì Ý",
+      "Thịt bò bằm",
+      "Cà chua",
+      "Hành tây",
+      "Tỏi",
+      "Phô mai"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Bánh flan",
+    "category": "Tráng miệng",
+    "cuisine": "Châu Âu",
+    "time": 50,
+    "difficulty": "Vừa",
+    "servings": 4,
+    "favorite": true,
+    "ingredients": ["Trứng", "Sữa tươi", "Đường", "Vanilla"]
+  },
+  {
+    "id": 8,
+    "name": "Chè ba màu",
+    "category": "Tráng miệng",
+    "cuisine": "Việt Nam",
+    "time": 30,
+    "difficulty": "Dễ",
+    "servings": 4,
+    "favorite": false,
+    "ingredients": ["Đậu xanh", "Đậu đỏ", "Thạch", "Nước cốt dừa", "Đường"]
+  },
+  {
+    "id": 9,
+    "name": "Trà sữa trân châu",
+    "category": "Đồ uống",
+    "cuisine": "Châu Á",
+    "time": 15,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": true,
+    "ingredients": ["Trà đen", "Sữa", "Đường", "Trân châu"]
+  },
+  {
+    "id": 10,
+    "name": "Sinh tố bơ",
+    "category": "Đồ uống",
+    "cuisine": "Khác",
+    "time": 5,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": ["Bơ", "Sữa chua", "Mật ong", "Đá"]
+  }
+]

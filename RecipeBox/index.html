@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RecipeBox - Quản lý công thức nấu ăn</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <h1>🍳 RecipeBox</h1>
+      <p>Quản lý công thức nấu ăn cá nhân của bạn</p>
+    </header>
+
+    <main class="container">
+      <!-- Thống kê -->
+      <section class="stats" id="stats"></section>
+
+      <!-- Tìm kiếm + lọc + sắp xếp -->
+      <section class="toolbar">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Tìm theo tên món hoặc nguyên liệu..."
+        />
+        <select id="sort-select">
+          <option value="newest">Mới thêm</option>
+          <option value="name-asc">Tên A → Z</option>
+          <option value="time-asc">Nấu nhanh nhất</option>
+        </select>
+      </section>
+
+      <section class="filters">
+        <div class="category-group" id="category-group">
+          <button class="cat-btn active" data-category="all">Tất cả</button>
+          <button class="cat-btn" data-category="Món chính">Món chính</button>
+          <button class="cat-btn" data-category="Món phụ">Món phụ</button>
+          <button class="cat-btn" data-category="Tráng miệng">
+            Tráng miệng
+          </button>
+          <button class="cat-btn" data-category="Đồ uống">Đồ uống</button>
+        </div>
+        <div class="filter-row">
+          <select id="difficulty-select">
+            <option value="all">Tất cả độ khó</option>
+            <option value="Dễ">Dễ</option>
+            <option value="Vừa">Vừa</option>
+            <option value="Khó">Khó</option>
+          </select>
+          <label class="favorite-filter">
+            <input type="checkbox" id="favorite-filter" /> Chỉ món yêu thích
+          </label>
+        </div>
+      </section>
+
+      <!-- Trạng thái tải / lỗi -->
+      <div id="status-message" class="status-message"></div>
+
+      <!-- Danh sách card -->
+      <section id="recipe-grid" class="recipe-grid"></section>
+
+      <!-- Nút thêm công thức -->
+      <button id="open-form-btn" class="btn-primary">➕ Thêm công thức</button>
+
+      <!-- Khu tìm trên Public API -->
+      <section class="api-section">
+        <h2>Tìm công thức từ TheMealDB</h2>
+        <div class="api-search">
+          <input
+            type="text"
+            id="api-search-input"
+            placeholder="Ví dụ: chicken, beef, pasta..."
+          />
+          <button id="api-search-btn" class="btn-primary">Tìm</button>
+        </div>
+        <div id="api-results" class="api-results"></div>
+      </section>
+    </main>
+
+    <!-- Dialog xem chi tiết -->
+    <dialog id="detail-dialog" class="dialog">
+      <div id="detail-content"></div>
+      <button id="close-detail-btn" class="btn-secondary">Đóng</button>
+    </dialog>
+
+    <!-- Dialog thêm/sửa công thức -->
+    <dialog id="form-dialog" class="dialog">
+      <form id="recipe-form" novalidate>
+        <h2 id="form-title">Thêm công thức</h2>
+        <input type="hidden" id="recipe-id" />
+
+        <div class="form-group">
+          <label for="name">Tên món</label>
+          <input type="text" id="name" name="name" />
+          <small class="error" data-error="name"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Loại món</label>
+          <select id="category" name="category">
+            <option value="">-- Chọn --</option>
+            <option value="Món chính">Món chính</option>
+            <option value="Món phụ">Món phụ</option>
+            <option value="Tráng miệng">Tráng miệng</option>
+            <option value="Đồ uống">Đồ uống</option>
+          </select>
+          <small class="error" data-error="category"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="cuisine">Ẩm thực</label>
+          <select id="cuisine" name="cuisine">
+            <option value="">-- Chọn --</option>
+            <option value="Việt Nam">Việt Nam</option>
+            <option value="Châu Á">Châu Á</option>
+            <option value="Châu Âu">Châu Âu</option>
+            <option value="Khác">Khác</option>
+          </select>
+          <small class="error" data-error="cuisine"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="time">Thời gian nấu (phút)</label>
+          <input type="number" id="time" name="time" min="1" max="1440" />
+          <small class="error" data-error="time"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="difficulty">Độ khó</label>
+          <select id="difficulty" name="difficulty">
+            <option value="">-- Chọn --</option>
+            <option value="Dễ">Dễ</option>
+            <option value="Vừa">Vừa</option>
+            <option value="Khó">Khó</option>
+          </select>
+          <small class="error" data-error="difficulty"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="servings"
+            >Khẩu phần: <span id="servings-value">2</span> người</label
+          >
+          <input
+            type="range"
+            id="servings"
+            name="servings"
+            min="1"
+            max="10"
+            value="2"
+          />
+          <small class="error" data-error="servings"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="ingredients"
+            >Nguyên liệu (mỗi dòng một nguyên liệu)</label
+          >
+          <textarea id="ingredients" name="ingredients" rows="5"></textarea>
+          <small class="error" data-error="ingredients"></small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Lưu</button>
+          <button type="button" id="cancel-form-btn" class="btn-secondary">
+            Hủy
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

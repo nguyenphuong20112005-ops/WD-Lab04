@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "title": "Nhà giả kim",
+    "author": "Paulo Coelho",
+    "genre": "Tiểu thuyết",
+    "year": 1988,
+    "rating": 5,
+    "status": "read",
+    "pages": 208,
+    "currentPage": 208
+  },
+  {
+    "id": 2,
+    "title": "Sapiens: Lược sử loài người",
+    "author": "Yuval Noah Harari",
+    "genre": "Khoa học",
+    "year": 2011,
+    "rating": 5,
+    "status": "reading",
+    "pages": 512,
+    "currentPage": 200
+  },
+  {
+    "id": 3,
+    "title": "Đắc nhân tâm",
+    "author": "Dale Carnegie",
+    "genre": "Kỹ năng sống",
+    "year": 1936,
+    "rating": 4,
+    "status": "read",
+    "pages": 320,
+    "currentPage": 320
+  },
+  {
+    "id": 4,
+    "title": "Lược sử thời gian",
+    "author": "Stephen Hawking",
+    "genre": "Khoa học",
+    "year": 1988,
+    "rating": 5,
+    "status": "want",
+    "pages": 256,
+    "currentPage": 0
+  },
+  {
+    "id": 5,
+    "title": "Tội ác và hình phạt",
+    "author": "Fyodor Dostoevsky",
+    "genre": "Tiểu thuyết",
+    "year": 1866,
+    "rating": 5,
+    "status": "reading",
+    "pages": 671,
+    "currentPage": 150
+  },
+  {
+    "id": 6,
+    "title": "Cha giàu cha nghèo",
+    "author": "Robert Kiyosaki",
+    "genre": "Tài chính",
+    "year": 1997,
+    "rating": 4,
+    "status": "read",
+    "pages": 336,
+    "currentPage": 336
+  },
+  {
+    "id": 7,
+    "title": "Hoàng tử bé",
+    "author": "Antoine de Saint-Exupéry",
+    "genre": "Thiếu nhi",
+    "year": 1943,
+    "rating": 5,
+    "status": "want",
+    "pages": 96,
+    "currentPage": 0
+  },
+  {
+    "id": 8,
+    "title": "Nghĩ giàu làm giàu",
+    "author": "Napoleon Hill",
+    "genre": "Kỹ năng sống",
+    "year": 1937,
+    "rating": 4,
+    "status": "reading",
+    "pages": 320,
+    "currentPage": 100
+  }
+]
